@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a1a"/>
+      <stop offset="100%" style="stop-color:#1a0a2e;stop-opacity:0.8"/>
+    </linearGradient>
+    <linearGradient id="orch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c3aed"/>
+      <stop offset="100%" style="stop-color:#a855f7"/>
+    </linearGradient>
+    <linearGradient id="spec1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="spec2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="spec3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e"/>
+      <stop offset="100%" style="stop-color:#4ade80"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#a855f7;stop-opacity:0"/>
+    </linearGradient>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="3"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bigGlow">
+      <feGaussianBlur stdDeviation="8"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="640" fill="url(#bg)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.02" stroke-width="1">
+    <line x1="0" y1="128" x2="1280" y2="128"/>
+    <line x1="0" y1="256" x2="1280" y2="256"/>
+    <line x1="0" y1="384" x2="1280" y2="384"/>
+    <line x1="0" y1="512" x2="1280" y2="512"/>
+    <line x1="320" y1="0" x2="320" y2="640"/>
+    <line x1="640" y1="0" x2="640" y2="640"/>
+    <line x1="960" y1="0" x2="960" y2="640"/>
+  </g>
+
+  <!-- Glow behind orchestrator -->
+  <circle cx="640" cy="260" r="160" fill="url(#glow)" filter="url(#bigGlow)"/>
+
+  <!-- Central orchestrator hub -->
+  <g filter="url(#softGlow)">
+    <polygon points="640,140 760,200 760,320 640,380 520,320 520,200"
+             fill="none" stroke="url(#orch)" stroke-width="2.5" stroke-opacity="0.6"/>
+    <polygon points="640,165 735,215 735,305 640,355 545,305 545,215"
+             fill="url(#orch)" fill-opacity="0.15" stroke="url(#orch)" stroke-width="1.5"/>
+    <text x="640" y="265" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" fill="#c4b5fd" text-anchor="middle">ORCHESTRATOR</text>
+    <text x="640" y="282" font-family="monospace" font-size="9" fill="#8b8bb0" text-anchor="middle">Dev Agent</text>
+  </g>
+
+  <!-- Specialist nodes -->
+  <!-- Top-Left: Study -->
+  <g filter="url(#softGlow)">
+    <polygon points="320,80 400,112 400,177 320,210 240,177 240,112"
+             fill="url(#spec1)" fill-opacity="0.2" stroke="url(#spec1)" stroke-width="1.5"/>
+    <text x="320" y="150" font-family="monospace" font-size="11" font-weight="600" fill="#22d3ee" text-anchor="middle">Study</text>
+    <text x="320" y="163" font-family="monospace" font-size="8" fill="#5688a0" text-anchor="middle">Content · Voice</text>
+  </g>
+
+  <!-- Top-Right: Research -->
+  <g filter="url(#softGlow)">
+    <polygon points="960,80 1040,112 1040,177 960,210 880,177 880,112"
+             fill="url(#spec2)" fill-opacity="0.2" stroke="url(#spec2)" stroke-width="1.5"/>
+    <text x="960" y="150" font-family="monospace" font-size="11" font-weight="600" fill="#fbbf24" text-anchor="middle">Research</text>
+    <text x="960" y="163" font-family="monospace" font-size="8" fill="#8b8040" text-anchor="middle">Data · Analysis</text>
+  </g>
+
+  <!-- Bottom-Left: General -->
+  <g filter="url(#softGlow)">
+    <polygon points="320,340 400,372 400,437 320,470 240,437 240,372"
+             fill="url(#spec3)" fill-opacity="0.2" stroke="url(#spec3)" stroke-width="1.5"/>
+    <text x="320" y="410" font-family="monospace" font-size="11" font-weight="600" fill="#4ade80" text-anchor="middle">General</text>
+    <text x="320" y="423" font-family="monospace" font-size="8" fill="#408850" text-anchor="middle">Hub · Oversight</text>
+  </g>
+
+  <!-- Bottom-Right: Dev/Specialist -->
+  <g filter="url(#softGlow)">
+    <polygon points="960,340 1040,372 1040,437 960,470 880,437 880,372"
+             fill="url(#spec1)" fill-opacity="0.2" stroke="url(#spec1)" stroke-width="1.5"/>
+    <text x="960" y="410" font-family="monospace" font-size="11" font-weight="600" fill="#22d3ee" text-anchor="middle">Dev</text>
+    <text x="960" y="423" font-family="monospace" font-size="8" fill="#5688a0" text-anchor="middle">Code · UI</text>
+  </g>
+
+  <!-- Orchestration lines (Orchestrator → specialists) -->
+  <!-- ↓ to Study -->
+  <path d="M600,200 C550,185 480,160 400,145"
+        fill="none" stroke="url(#spec1)" stroke-width="2" stroke-dasharray="5,4" opacity="0.7">
+    <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.5s" repeatCount="indefinite"/>
+  </path>
+  <!-- → to Research -->
+  <path d="M680,200 C730,185 800,160 880,145"
+        fill="none" stroke="url(#spec2)" stroke-width="2" stroke-dasharray="5,4" opacity="0.7">
+    <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.8s" repeatCount="indefinite"/>
+  </path>
+  <!-- ↑ to General -->
+  <path d="M600,320 C550,335 480,360 400,375"
+        fill="none" stroke="url(#spec3)" stroke-width="2" stroke-dasharray="5,4" opacity="0.7">
+    <animate attributeName="stroke-dashoffset" from="100" to="0" dur="3s" repeatCount="indefinite"/>
+  </path>
+  <!-- → to Dev (specialist) -->
+  <path d="M680,320 C730,335 800,360 880,375"
+        fill="none" stroke="url(#spec1)" stroke-width="2" stroke-dasharray="5,4" opacity="0.7">
+    <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.6s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Animated message dots on lines -->
+  <circle r="3.5" fill="url(#spec1)" opacity="0.9">
+    <animateMotion dur="2.5s" repeatCount="indefinite" path="M600,200 C550,185 480,160 400,145"/>
+  </circle>
+  <circle r="3.5" fill="url(#spec2)" opacity="0.9">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M680,200 C730,185 800,160 880,145"/>
+  </circle>
+  <circle r="3.5" fill="url(#spec3)" opacity="0.9">
+    <animateMotion dur="3s" repeatCount="indefinite" path="M600,320 C550,335 480,360 400,375"/>
+  </circle>
+  <circle r="3.5" fill="url(#spec1)" opacity="0.9">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M680,320 C730,335 800,360 880,375"/>
+  </circle>
+
+  <!-- Cross-audit return arcs (specialist → orchestrator) -->
+  <path d="M400,130 C460,100 540,110 560,165"
+        fill="none" stroke="url(#spec1)" stroke-width="1.2" stroke-dasharray="3,5" opacity="0.4">
+    <animate attributeName="stroke-dashoffset" from="50" to="0" dur="4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M880,130 C820,100 740,110 720,165"
+        fill="none" stroke="url(#spec2)" stroke-width="1.2" stroke-dasharray="3,5" opacity="0.4">
+    <animate attributeName="stroke-dashoffset" from="50" to="0" dur="4.5s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Version badge -->
+  <rect x="593" y="130" width="94" height="24" rx="12" fill="#7c3aed" fill-opacity="0.3"
+        stroke="#7c3aed" stroke-width="0.5"/>
+  <text x="640" y="146" font-family="monospace" font-size="10" fill="#c4b5fd" text-anchor="middle">v1.0.0</text>
+
+  <!-- Title -->
+  <text x="640" y="540" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="56" font-weight="700" fill="url(#orch)" text-anchor="middle"
+        filter="url(#softGlow)">A2A-HESO Orchestrator</text>
+  <text x="640" y="570" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="16" font-weight="300" fill="#a0a0c0" text-anchor="middle">Multi-Agent Orchestration Pipeline for Hermes Agent</text>
+  <text x="640" y="590" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="12" font-weight="300" fill="#707090" text-anchor="middle">Task decomposition · A2A delegation · Cross-audit · Integration test</text>
+
+  <!-- Bottom bar -->
+  <line x1="200" y1="618" x2="1080" y2="618" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+  <text x="640" y="630" font-family="monospace" font-size="10" fill="#505060" text-anchor="middle">github.com/kriszmac4/a2a-heso-orchestrator</text>
+</svg>
